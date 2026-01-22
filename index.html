@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUAN CORTES | Barbearia Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIÁVEIS E CORES --- */
+        :root {
+            --bg-black: #0a0a0a;
+            --primary-gold: #c5a059;
+            --dark-gray: #151515;
+            --text-white: #f5f5f5;
+            --text-gray: #a1a1a1;
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- ESTILO DAS IMAGENS DE SERVIÇOS --- */
+        .service-img-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 1px solid var(--glass-border);
+            background-color: #111;
+        }
+
+        .service-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .price-card:hover .service-img-container img {
+            transform: scale(1.1);
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; position: fixed; width: 100%; top: 0;
+            backdrop-filter: blur(15px); border-bottom: 1px solid var(--glass-border); z-index: 999;
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--primary-gold); letter-spacing: 2px; }
+        
+        nav a { color: var(--text-gray); text-decoration: none; margin: 0 15px; font-size: 14px; transition: 0.3s; font-weight: 600; text-transform: uppercase; }
+        nav a:hover { color: var(--primary-gold); }
+
+        .btn-agendar { 
+            background: var(--primary-gold); color: #000; border: none;
+            padding: 12px 25px; border-radius: 4px; cursor: pointer; font-weight: 800; transition: 0.3s;
+            text-decoration: none; font-size: 13px; display: inline-block;
+        }
+        .btn-agendar:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(197, 160, 89, 0.4); }
+
+        /* --- HERO --- */
+        .hero { 
+            display: flex; align-items: center; padding: 180px 8% 100px; min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2074&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+        }
+        .hero-content { max-width: 700px; }
+        .hero-content h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px, 8vw, 75px); line-height: 1.1; margin-bottom: 20px; }
+        .hero-content span { color: var(--primary-gold); }
+        .hero-content p { color: var(--text-gray); font-size: 18px; margin-bottom: 35px; }
+
+        /* --- SERVIÇOS --- */
+        .section { padding: 100px 8%; text-align: center; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 42px; margin-bottom: 60px; }
+        .section-title span { color: var(--primary-gold); }
+
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .price-card { 
+            background: var(--dark-gray); padding: 30px; border-radius: 15px; 
+            border: 1px solid var(--glass-border); transition: 0.3s; text-align: left;
+        }
+        .price-card:hover { border-color: var(--primary-gold); transform: translateY(-10px); }
+        .price-card h3 { font-size: 24px; margin-bottom: 10px; }
+        .price-card p { color: var(--text-gray); font-size: 14px; margin-bottom: 20px; min-height: 45px; }
+        .price-card .price { font-size: 32px; font-weight: 800; color: var(--primary-gold); margin-bottom: 20px; }
+
+        /* --- PORTFÓLIO --- */
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .port-item { height: 400px; border-radius: 15px; overflow: hidden; position: relative; border: 1px solid var(--glass-border); }
+        .port-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .port-item:hover img { transform: scale(1.1); }
+        
+        /* --- WHATSAPP FLOAT --- */
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px; background: #25d366; width: 60px; height: 60px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3); z-index: 1000; transition: 0.3s;
+        }
+
+        /* --- FOOTER --- */
+        footer { padding: 60px 8%; background: #050505; border-top: 1px solid var(--glass-border); text-align: center; }
+        .footer-info { display: flex; flex-wrap: wrap; justify-content: space-between; text-align: left; margin-bottom: 40px; }
+        .footer-col { flex: 1; min-width: 250px; margin-bottom: 20px; }
+        .footer-col h4 { color: var(--primary-gold); margin-bottom: 20px; text-transform: uppercase; font-size: 14px; letter-spacing: 1px; }
+
+        /* --- MOBILE --- */
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero { text-align: center; padding-top: 120px; justify-content: center; }
+            .service-img-container { height: 300px; }
+            .section { padding: 60px 5%; }
+        }
+        /* --- ESTILO SEÇÃO PROFISSIONAIS --- */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    padding: 0 8%;
+}
+
+.team-card {
+    background: var(--dark-gray);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    transition: 0.4s;
+}
+
+.team-img-container {
+    width: 100%;
+    height: 400px; /* Mantendo o padrão que você gostou */
+    overflow: hidden;
+}
+
+.team-img-container img {
+    width: 100%;
+    height: 140%;
+    object-fit: cover;
+    filter: grayscale(40%); /* Efeito leve de preto e branco para ficar mais "roots" */
+    transition: 0.5s;
+}
+
+.team-card:hover .team-img-container img {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+.team-info {
+    padding: 25px;
+    text-align: left;
+}
+
+.team-info h3 {
+    font-size: 22px;
+    color: var(--text-white);
+    margin-bottom: 5px;
+}
+
+.team-info span {
+    color: var(--primary-gold);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.team-info p {
+    font-size: 14px;
+    color: var(--text-gray);
+    margin-bottom: 20px;
+}
+
+.social-barber a {
+    color: var(--primary-gold);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    border-bottom: 1px solid var(--primary-gold);
+    padding-bottom: 2px;
+}
+
+.team-card:hover {
+    border-color: var(--primary-gold);
+    transform: translateY(-5px);
+}
+/* --- ESTILO AGENDAMENTO --- */
+.booking-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.booking-card {
+    background: var(--dark-gray);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+.booking-form {
+    flex: 1.5;
+    padding: 40px;
+    text-align: left;
+    border-right: 1px solid var(--glass-border);
+}
+
+.booking-info {
+    flex: 1;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.02);
+    text-align: left;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    color: var(--primary-gold);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    background: #000;
+    border: 1px solid #333;
+    padding: 15px;
+    border-radius: 8px;
+    color: white;
+    font-family: inherit;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-gold);
+}
+
+.booking-list {
+    list-style: none;
+    margin: 25px 0;
+}
+
+.booking-list li {
+    font-size: 14px;
+    color: var(--text-gray);
+    margin-bottom: 12px;
+}
+
+.status-barber {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #44ff44;
+    background: rgba(68, 255, 68, 0.1);
+    padding: 8px 15px;
+    border-radius: 50px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #44ff44;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #44ff44;
+}
+
+@media (max-width: 768px) {
+    .booking-card { flex-direction: column; }
+    .booking-form { border-right: none; border-bottom: 1px solid var(--glass-border); }
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">LUAN<span>CORTES</span></div>
+        <nav>
+            <a href="#home">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#portfolio">Cortes</a>
+            <a href="#contato">Contato</a>
+        </nav>
+        <a href="https://wa.me/5599999999999" target="_blank" class="btn-agendar">AGENDAR AGORA</a>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1>Sua barba e cabelo em <span>alto padrão.</span></h1>
+                <p>Especialistas em técnicas clássicas e modernas. Venha viver uma experiência de cuidado e relaxamento premium.</p>
+                <a href="#servicos" class="btn-agendar" style="padding: 18px 40px; font-size: 16px;">VER PREÇOS</a>
+            </div>
+        </section>
+
+        <section class="section" id="servicos">
+            <h2 class="section-title">Nossos <span>Serviços</span></h2>
+            <div class="pricing-grid">
+                
+                <div class="price-card">
+                    <div class="service-img-container">
+                        <img src="Captura de tela_22-1-2026_16599_.jpeg" alt="Corte Clássico">
+                    </div>
+                    <h3>Corte Clássico</h3>
+                    <p>Degradê, Undercut ou Social. Inclui lavagem com shampoo premium.</p>
+                    <div class="price">R$ 50</div>
+                    <a href="https://wa.me/5599999999999?text=Olá! Quero agendar um Corte Clássico" class="btn-agendar" style="width: 100%; text-align: center;">Agendar Este</a>
+                </div>
+
+                <div class="price-card">
+                    <div class="service-img-container">
+                        <img src="SERVIÇOS (3).jpeg" alt="Barba Real">
+                    </div>
+                    <h3>Barba Real</h3>
+                    <p>Técnica de toalha quente, navalha e óleos hidratantes.</p>
+                    <div class="price">R$ 40</div>
+                    <a href="https://wa.me/5599999999999?text=Olá! Quero agendar uma Barba Real" class="btn-agendar" style="width: 100%; text-align: center;">Agendar Este</a>
+                </div>
+
+                <div class="price-card">
+                    <div class="service-img-container">
+                        <img src="SERVIÇOS (2).jpeg" alt="Combo VIP">
+                    </div>
+                    <h3>Combo VIP</h3>
+                    <p>Cabelo + Barba + Sobrancelha com acabamento premium.</p>
+                    <div class="price">R$ 85</div>
+                    <a href="https://wa.me/5599999999999?text=Olá! Quero agendar um Combo VIP" class="btn-agendar" style="width: 100%; text-align: center;">Agendar Este</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section" id="portfolio" style="background: var(--dark-gray);">
+            <h2 class="section-title">Galeria de <span>Cortes</span></h2>
+            <div class="portfolio-grid">
+                <div class="port-item"><img src="cortes (1).jpeg" alt="Corte"></div>
+                <div class="port-item"><img src="cortes (2).jpeg" alt="Barba"></div>
+                <div class="port-item"><img src="cortes (3).jpeg" alt="Corte Moderno"></div>
+                <div class="port-item"><img src="cortes (1).jpg" alt="Barbeiro"></div>
+                       <div class="port-item"><img src="SERVIÇOS (2).jpeg" alt="Corte Moderno"></div>
+                     <div class="port-item"><img src="corte (1).jpeg" alt="Barbeiro"></div>
+                       <div class="port-item"><img src="corte (2).jpeg" alt="Corte Moderno"></div>
+                       <div class="port-item"><img src="cortes (2).jpg" alt="Barbeiro"></div>
+            </div>
+        </section>
+        <section class="section" id="profissionais">
+    <h2 class="section-title">Nossos <span>Especialistas</span></h2>
+    <div class="team-grid">
+        
+        <div class="team-card">
+            <div class="team-img-container">
+                <img src="Poses (2).jpg" alt="Barbeiro Luan">
+            </div>
+            <div class="team-info">
+                <h3>Luan Silva</h3>
+                <span>Master Barber & Fundador</span>
+                <p>Especialista em cortes clássicos e barboterapia há mais de 10 anos.</p>
+                <div class="social-barber">
+                    <a href="#">Instagram</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-card">
+            <div class="team-img-container">
+                <img src="Poses (1).jpg" alt="Barbeiro Carlos">
+            </div>
+            <div class="team-info">
+                <h3>Carlos "Dread"</h3>
+                <span>Especialista em Freestyle</span>
+                <p>Referência em desenhos, pigmentação e degradês modernos.</p>
+                <div class="social-barber">
+                    <a href="#">Instagram</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<section class="section" id="agendar">
+    <h2 class="section-title">Marque seu <span>Horário</span></h2>
+    <div class="booking-container">
+        <div class="booking-card">
+            <div class="booking-form">
+                <div class="input-group">
+                    <label>Seu Nome</label>
+                    <input type="text" id="cliente-nome" placeholder="Ex: João Silva">
+                </div>
+
+                <div class="input-group">
+                    <label>Escolha o Serviço</label>
+                    <select id="servico-escolhido">
+                        <option value="Corte Clássico">Corte Clássico - R$ 50</option>
+                        <option value="Barba Real">Barba Real - R$ 40</option>
+                        <option value="Combo VIP">Combo VIP - R$ 85</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Escolha o Profissional</label>
+                    <select id="barbeiro-escolhido">
+                        <option value="Luan Silva">Luan Silva</option>
+                        <option value="Carlos Dread">Carlos Dread</option>
+                        <option value="Qualquer um">O primeiro disponível</option>
+                    </select>
+                </div>
+
+                <button class="btn-agendar" style="width: 100%; padding: 20px;" onclick="enviarWhatsApp()">
+                    SOLICITAR AGENDAMENTO VIA WHATSAPP
+                </button>
+            </div>
+            
+            <div class="booking-info">
+                <h3>Informações <span>Importantes</span></h3>
+                <ul class="booking-list">
+                    <li>✓ Atendimento com hora marcada.</li>
+                    <li>✓ Tolerância de 10 minutos de atraso.</li>
+                    <li>✓ Cancelamentos com 2h de antecedência.</li>
+                    
+                </ul>
+                <div class="status-barber">
+                    <span class="status-dot"></span> Aberto agora: até às 20h
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    </main>
+
+    <footer id="contato">
+        <div class="footer-info">
+            <div class="footer-col">
+                <h4>Onde Estamos</h4>
+                <p>Rua da Elegância, 777<br>Centro - São Paulo, SP</p>
+            </div>
+            <div class="footer-col">
+                <h4>Horários</h4>
+                <p>Segunda - Sexta: 09h às 20h<br>Sábado: 08h às 18h</p>
+            </div>
+            <div class="footer-col">
+                <h4>Redes Sociais</h4>
+                <p>@luan_cortes_barber</p>
+            </div>
+        </div>
+        <p style="font-size: 11px; color: #444; letter-spacing: 1px;">&copy; 2026 LUAN CORTES. Todos os direitos reservados.</p>
+    </footer>
+
+    <a href="https://wa.me/5599999999999" class="whatsapp-float" target="_blank">
+        <svg viewBox="0 0 32 32" width="30" height="30" fill="#fff">
+            <path d="M19.11 17.44c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.44-.46-.61-.47-.16-.01-.34-.01-.52-.01s-.48.07-.73.34c-.25.27-.96.94-.96 2.29s.99 2.66 1.13 2.84c.14.18 1.95 2.98 4.73 4.18.66.28 1.17.45 1.57.58.66.21 1.26.18 1.74.11.53-.08 1.6-.65 1.83-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.32z"/>
+            <path d="M16 2.67C8.82 2.67 3 8.49 3 15.67c0 2.77.74 5.33 2.01 7.55L3 29.33l6.31-1.96c2.14 1.17 4.6 1.83 6.69 1.83 7.18 0 13-5.82 13-13S23.18 2.67 16 2.67zm0 23.53c-1.92 0-3.7-.51-5.23-1.39l-.37-.22-3.74 1.16 1.18-3.64-.24-.38c-1.04-1.64-1.64-3.58-1.64-5.56 0-5.74 4.67-10.41 10.41-10.41S26.41 10.43 26.41 16.17 21.74 26.2 16 26.2z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
